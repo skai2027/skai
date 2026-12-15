@@ -3,244 +3,142 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SK AI 2027 - AI Studio</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-font-family:Arial,sans-serif;
-background:#080d1c;
-color:white;
-min-height:100vh;
-}
-header{
-padding:20px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-background:#111a30;
-border-bottom:1px solid #273653;
-}
-.logo{font-size:25px;font-weight:bold;color:#55d6ff}
-.logo span{color:#a78bfa}
-header a{color:white;text-decoration:none}
-.hero{
-text-align:center;
-padding:55px 15px 35px;
-}
-.hero h1{
-font-size:38px;
-margin-bottom:15px;
-}
-.hero h1 span{color:#55d6ff}
-.hero p{color:#b8c5dd;line-height:1.7}
-.container{
-max-width:1050px;
-margin:auto;
-padding:20px;
-}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-gap:18px;
-}
-.card{
-background:#141e35;
-border:1px solid #293957;
-border-radius:16px;
-padding:22px;
-transition:.3s;
-}
-.card:hover{
-transform:translateY(-5px);
-border-color:#55d6ff;
-}
-.icon{font-size:35px;margin-bottom:15px}
-.card h3{margin-bottom:10px}
-.card p{color:#aebbd2;font-size:14px;line-height:1.6}
-button{
-border:0;
-cursor:pointer;
-border-radius:9px;
-padding:12px 18px;
-font-size:15px;
-font-weight:bold;
-background:linear-gradient(90deg,#168cff,#8755ff);
-color:white;
-}
-.card button{margin-top:17px;width:100%}
-.generator{
-margin-top:35px;
-background:#141e35;
-border:1px solid #293957;
-border-radius:16px;
-padding:25px;
-}
-.generator h2{margin-bottom:20px}
-label{display:block;margin:15px 0 8px}
-textarea,input,select{
-width:100%;
-padding:14px;
-border-radius:9px;
-border:1px solid #344461;
-background:#080f20;
-color:white;
-font-size:15px;
-}
-textarea{min-height:110px;resize:vertical}
-.generate-btn{margin-top:18px;width:100%}
-#preview{
-max-width:100%;
-max-height:300px;
-margin-top:15px;
-border-radius:12px;
-display:none;
-}
-.notice{
-margin-top:18px;
-padding:15px;
-background:#25213d;
-border-radius:10px;
-color:#d9ccff;
-line-height:1.6;
-}
-footer{
-text-align:center;
-padding:30px 15px;
-color:#8795ae;
-margin-top:35px;
-border-top:1px solid #273653;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080d1c;color:white;min-height:100vh}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;background:#111a30;border-bottom:1px solid #273653}
+.logo{font-size:25px;font-weight:bold;background:linear-gradient(90deg,#24c6ff,#a855f7);-webkit-background-clip:text;color:transparent}
+header span{font-size:18px}
+.hero{text-align:center;padding:65px 20px}
+.hero h1{font-size:38px;margin-bottom:25px}
+.hero h1 span{color:#38bdf8}
+.hero p{color:#aab5cc;font-size:17px;line-height:1.8}
+.container{max-width:850px;margin:auto;padding:20px}
+.card{background:#151e37;border:1px solid #293957;border-radius:22px;padding:25px;margin-bottom:25px}
+.card h2{font-size:25px;margin-bottom:20px}
+label{display:block;margin:18px 0 10px;font-size:17px}
+textarea{width:100%;height:130px;background:#080d1c;border:1px solid #344563;border-radius:12px;padding:15px;color:white;font-size:16px;resize:vertical}
+input[type=file],select{width:100%;padding:15px;background:#080d1c;color:white;border:1px solid #344563;border-radius:12px;font-size:16px}
+button{width:100%;padding:17px;border:0;border-radius:12px;background:linear-gradient(90deg,#168cff,#8845ff);color:white;font-size:18px;font-weight:bold;margin-top:20px;cursor:pointer}
+.preview{width:100%;max-height:300px;object-fit:contain;margin-top:15px;border-radius:12px;display:none}
+.result{display:none;margin-top:25px;padding:20px;background:#202b49;border-radius:15px;line-height:1.8}
+.result video{width:100%;border-radius:12px;margin-top:15px}
+.notice{color:#ffd166;font-size:14px;margin-top:15px}
+footer{text-align:center;padding:35px 15px;color:#9ba8c1;border-top:1px solid #273653;line-height:2}
+@media(max-width:480px){.hero h1{font-size:30px}.card{padding:20px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">SK AI <span>2027</span></div>
-<a href="#studio">AI STUDIO</a>
+<div class="logo">SK AI 2027</div>
+<span>AI STUDIO</span>
 </header>
 
 <section class="hero">
 <h1>Welcome to <span>SK AI 2027</span></h1>
 <p>Your All-in-One Artificial Intelligence Studio</p>
-<p>এক জায়গায় সব AI টুল ব্যবহার করার অভিজ্ঞতা।</p>
+<p>এক জায়গায় সব AI টুল ব্যবহারের অভিজ্ঞতা।</p>
 </section>
 
 <main class="container">
 
-<div class="grid">
-
 <div class="card">
-<div class="icon">🎬</div>
-<h3>Text to Video</h3>
-<p>লেখা থেকে AI ভিডিও তৈরির টুল।</p>
-<button onclick="openTool('Text to Video')">Open Tool</button>
-</div>
-
-<div class="card">
-<div class="icon">🖼️</div>
-<h3>Image to Video</h3>
-<p>ছবি থেকে AI ভিডিও তৈরির টুল।</p>
-<button onclick="openTool('Image to Video')">Open Tool</button>
-</div>
-
-<div class="card">
-<div class="icon">🎨</div>
-<h3>Text to Image</h3>
-<p>লেখা থেকে AI ছবি তৈরির টুল।</p>
-<button onclick="openTool('Text to Image')">Open Tool</button>
-</div>
-
-<div class="card">
-<div class="icon">✨</div>
-<h3>AI Photo Editor</h3>
-<p>AI দিয়ে ছবি এডিট করার টুল।</p>
-<button onclick="openTool('AI Photo Editor')">Open Tool</button>
-</div>
-
-<div class="card">
-<div class="icon">🎙️</div>
-<h3>AI Voice Generator</h3>
-<p>লেখা থেকে AI ভয়েস তৈরির টুল।</p>
-<button onclick="openTool('AI Voice Generator')">Open Tool</button>
-</div>
-
-</div>
-
-<section class="generator" id="studio">
-<h2 id="toolTitle">🚀 AI Generator Studio</h2>
-
+<h2>🚀 Text to Video</h2>
 <label>আপনার Prompt লিখুন</label>
-<textarea id="prompt" placeholder="Describe what you want to create..."></textarea>
-
-<label>ছবি আপলোড করুন (প্রয়োজন অনুযায়ী)</label>
-<input type="file" id="imageInput" accept="image/*">
-
-<img id="preview" alt="Image Preview">
+<textarea id="textPrompt" placeholder="Describe what you want to create..."></textarea>
 
 <label>Generation Quality</label>
-<select id="quality">
+<select id="textQuality">
 <option>Standard</option>
 <option>HD</option>
-<option>Ultra HD</option>
+<option>Full HD</option>
 </select>
 
-<button class="generate-btn" onclick="generate()">
-Generate with AI
-</button>
-
-<div class="notice" id="result">
-স্বাগতম SK AI 2027-এ! আপনার পছন্দের AI টুল নির্বাচন করুন।
+<button onclick="generateDemo('text')">Generate with AI</button>
+<div class="result" id="textResult"></div>
 </div>
-</section>
+
+<div class="card">
+<h2>🖼️ Image to Video</h2>
+<label>ছবি আপলোড করুন</label>
+<input type="file" id="imageInput" accept="image/*">
+<img id="imagePreview" class="preview">
+
+<label>আপনার Prompt লিখুন</label>
+<textarea id="imagePrompt" placeholder="Describe the animation you want..."></textarea>
+
+<label>Generation Quality</label>
+<select id="imageQuality">
+<option>Standard</option>
+<option>HD</option>
+<option>Full HD</option>
+</select>
+
+<button onclick="generateDemo('image')">Generate with AI</button>
+<div class="result" id="imageResult"></div>
+</div>
 
 </main>
 
 <footer>
-<h3>SK AI 2027</h3>
-<p>Powered by Artificial Intelligence</p>
-<p>© 2027 SK AI. All Rights Reserved.</p>
+<strong>SK AI 2027</strong><br>
+Powered by Artificial Intelligence<br>
+© 2027 SK AI. All Rights Reserved.
 </footer>
 
 <script>
-let currentTool="AI Generator";
+const imageInput=document.getElementById('imageInput');
+const imagePreview=document.getElementById('imagePreview');
 
-function openTool(name){
-currentTool=name;
-document.getElementById("toolTitle").innerText="🚀 "+name;
-document.getElementById("result").innerText=
-name+" নির্বাচন করা হয়েছে। আপনার Prompt লিখুন।";
-document.getElementById("studio").scrollIntoView({
-behavior:"smooth"
-});
-}
-
-document.getElementById("imageInput").addEventListener("change",function(){
+imageInput.addEventListener('change',function(){
 const file=this.files[0];
 if(file){
-const reader=new FileReader();
-reader.onload=function(e){
-const preview=document.getElementById("preview");
-preview.src=e.target.result;
-preview.style.display="block";
-};
-reader.readAsDataURL(file);
+if(!file.type.startsWith('image/')){
+alert('সঠিক ছবি নির্বাচন করুন।');
+return;
+}
+imagePreview.src=URL.createObjectURL(file);
+imagePreview.style.display='block';
 }
 });
 
-function generate(){
-const prompt=document.getElementById("prompt").value.trim();
+function generateDemo(type){
+const isText=type==='text';
+const prompt=document.getElementById(isText?'textPrompt':'imagePrompt').value.trim();
+
 if(!prompt){
-alert("প্রথমে আপনার Prompt লিখুন।");
+alert('প্রথমে আপনার Prompt লিখুন।');
+return;
+}
+if(!isText&&!imageInput.files.length){
+alert('প্রথমে একটি ছবি আপলোড করুন।');
 return;
 }
 
-document.getElementById("result").innerText=
-"আপনার "+currentTool+" রিকোয়েস্ট গ্রহণের জন্য প্রস্তুত। "+
-"প্রকৃত AI Generation চালু করতে এখনো একটি AI API এবং নিরাপদ Backend সংযুক্ত করতে হবে।";
+const quality=document.getElementById(isText?'textQuality':'imageQuality').value;
+const result=document.getElementById(isText?'textResult':'imageResult');
+
+result.style.display='block';
+result.innerHTML=
+'<h3>✅ Demo Generation Successful!</h3>'+
+'<p>আপনার Prompt: '+escapeHTML(prompt)+'</p>'+
+'<p>Quality: '+quality+'</p>'+
+'<p>এটি একটি পরীক্ষামূলক ডেমো ফলাফল।</p>'+
+'<video controls playsinline>'+
+'<source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">'+
+'আপনার ব্রাউজার ভিডিও চালাতে পারছে না।</video>'+
+'<p class="notice">নোট: এটি নমুনা ভিডিও, AI দিয়ে তৈরি নয়।</p>';
+}
+
+function escapeHTML(text){
+return text.replace(/[&<>"']/g,function(c){
+return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+});
 }
 </script>
 
 </body>
-  </html>
-  
+</html>
