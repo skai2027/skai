@@ -5,31 +5,159 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SK AI 2027 - AI Studio</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#080d1c;color:white;min-height:100vh}
-header{padding:20px;display:flex;justify-content:space-between;align-items:center;background:#111a30;border-bottom:1px solid #273653}
-.logo{font-size:25px;font-weight:bold;background:linear-gradient(90deg,#24c6ff,#a855f7);-webkit-background-clip:text;color:transparent}
+
+body{
+font-family:Arial,sans-serif;
+background:#080d1c;
+color:white;
+min-height:100vh;
+}
+
+header{
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#111a30;
+border-bottom:1px solid #273653;
+}
+
+.logo{
+font-size:25px;
+font-weight:bold;
+background:linear-gradient(90deg,#24c6ff,#a855f7);
+-webkit-background-clip:text;
+color:transparent;
+}
+
 header span{font-size:18px}
-.hero{text-align:center;padding:65px 20px}
-.hero h1{font-size:38px;margin-bottom:25px}
+
+.hero{
+text-align:center;
+padding:65px 20px;
+}
+
+.hero h1{
+font-size:38px;
+margin-bottom:25px;
+}
+
 .hero h1 span{color:#38bdf8}
-.hero p{color:#aab5cc;font-size:17px;line-height:1.8}
-.container{max-width:850px;margin:auto;padding:20px}
-.card{background:#151e37;border:1px solid #293957;border-radius:22px;padding:25px;margin-bottom:25px}
-.card h2{font-size:25px;margin-bottom:20px}
-label{display:block;margin:18px 0 10px;font-size:17px}
-textarea{width:100%;height:130px;background:#080d1c;border:1px solid #344563;border-radius:12px;padding:15px;color:white;font-size:16px;resize:vertical}
-input[type=file],select{width:100%;padding:15px;background:#080d1c;color:white;border:1px solid #344563;border-radius:12px;font-size:16px}
-button{width:100%;padding:17px;border:0;border-radius:12px;background:linear-gradient(90deg,#168cff,#8845ff);color:white;font-size:18px;font-weight:bold;margin-top:20px;cursor:pointer}
-.preview{width:100%;max-height:300px;object-fit:contain;margin-top:15px;border-radius:12px;display:none}
-.result{display:none;margin-top:25px;padding:20px;background:#202b49;border-radius:15px;line-height:1.8}
-.result video{width:100%;border-radius:12px;margin-top:15px}
-.notice{color:#ffd166;font-size:14px;margin-top:15px}
-footer{text-align:center;padding:35px 15px;color:#9ba8c1;border-top:1px solid #273653;line-height:2}
-@media(max-width:480px){.hero h1{font-size:30px}.card{padding:20px}}
+
+.hero p{
+color:#aab5cc;
+font-size:17px;
+line-height:1.8;
+}
+
+.container{
+max-width:850px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#151e37;
+border:1px solid #293957;
+border-radius:22px;
+padding:25px;
+margin-bottom:25px;
+}
+
+.card h2{
+font-size:25px;
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin:18px 0 10px;
+font-size:17px;
+}
+
+textarea{
+width:100%;
+height:130px;
+background:#080d1c;
+border:1px solid #344563;
+border-radius:12px;
+padding:15px;
+color:white;
+font-size:16px;
+resize:vertical;
+}
+
+input[type=file],select{
+width:100%;
+padding:15px;
+background:#080d1c;
+color:white;
+border:1px solid #344563;
+border-radius:12px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:17px;
+border:0;
+border-radius:12px;
+background:linear-gradient(90deg,#168cff,#8845ff);
+color:white;
+font-size:18px;
+font-weight:bold;
+margin-top:20px;
+cursor:pointer;
+}
+
+.preview{
+width:100%;
+max-height:300px;
+object-fit:contain;
+margin-top:15px;
+border-radius:12px;
+display:none;
+}
+
+.result{
+display:none;
+margin-top:25px;
+padding:20px;
+background:#202b49;
+border-radius:15px;
+line-height:1.8;
+}
+
+.result video{
+width:100%;
+border-radius:12px;
+margin-top:15px;
+}
+
+.notice{
+color:#ffd166;
+font-size:14px;
+margin-top:15px;
+}
+
+footer{
+text-align:center;
+padding:35px 15px;
+color:#9ba8c1;
+border-top:1px solid #273653;
+line-height:2;
+}
+
+@media(max-width:480px){
+.hero h1{font-size:30px}
+.card{padding:20px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -39,46 +167,44 @@ footer{text-align:center;padding:35px 15px;color:#9ba8c1;border-top:1px solid #2
 
 <section class="hero">
 <h1>Welcome to <span>SK AI 2027</span></h1>
-<p>Your All-in-One Artificial Intelligence Studio</p>
-<p>এক জায়গায় সব AI টুল ব্যবহারের অভিজ্ঞতা।</p>
+<p>Your AI Image to Video Studio</p>
+<p>আপনার ছবি থেকে ভিডিও তৈরির অভিজ্ঞতা।</p>
 </section>
 
 <main class="container">
 
 <div class="card">
-<h2>🚀 Text to Video</h2>
-<label>আপনার Prompt লিখুন</label>
-<textarea id="textPrompt" placeholder="Describe what you want to create..."></textarea>
 
-<label>Generation Quality</label>
-<select id="textQuality">
-<option>Standard</option>
-<option>HD</option>
-<option>Full HD</option>
-</select>
-
-<button onclick="generateDemo('text')">Generate with AI</button>
-<div class="result" id="textResult"></div>
-</div>
-
-<div class="card">
 <h2>🖼️ Image to Video</h2>
+
 <label>ছবি আপলোড করুন</label>
 <input type="file" id="imageInput" accept="image/*">
-<img id="imagePreview" class="preview">
+
+<img id="imagePreview" class="preview" alt="ছবির প্রিভিউ">
 
 <label>আপনার Prompt লিখুন</label>
-<textarea id="imagePrompt" placeholder="Describe the animation you want..."></textarea>
+<textarea id="imagePrompt"
+placeholder="Describe the animation you want..."></textarea>
+
+<label>ভিডিওর সময় নির্বাচন করুন</label>
+<select id="videoDuration">
+<option value="4">৪ সেকেন্ড</option>
+<option value="6">৬ সেকেন্ড</option>
+<option value="8">৮ সেকেন্ড</option>
+<option value="10">১০ সেকেন্ড</option>
+</select>
 
 <label>Generation Quality</label>
 <select id="imageQuality">
-<option>Standard</option>
-<option>HD</option>
-<option>Full HD</option>
+<option value="Standard">Standard</option>
+<option value="HD">HD</option>
+<option value="Full HD">Full HD</option>
 </select>
 
-<button onclick="generateDemo('image')">Generate with AI</button>
+<button onclick="generateDemo()">Generate with AI</button>
+
 <div class="result" id="imageResult"></div>
+
 </div>
 
 </main>
@@ -94,48 +220,68 @@ const imageInput=document.getElementById('imageInput');
 const imagePreview=document.getElementById('imagePreview');
 
 imageInput.addEventListener('change',function(){
+
 const file=this.files[0];
+
 if(file){
+
 if(!file.type.startsWith('image/')){
 alert('সঠিক ছবি নির্বাচন করুন।');
+this.value='';
+imagePreview.style.display='none';
 return;
 }
+
 imagePreview.src=URL.createObjectURL(file);
 imagePreview.style.display='block';
+
 }
+
 });
 
-function generateDemo(type){
-const isText=type==='text';
-const prompt=document.getElementById(isText?'textPrompt':'imagePrompt').value.trim();
+function generateDemo(){
+
+const prompt=document.getElementById('imagePrompt').value.trim();
 
 if(!prompt){
 alert('প্রথমে আপনার Prompt লিখুন।');
 return;
 }
-if(!isText&&!imageInput.files.length){
+
+if(!imageInput.files.length){
 alert('প্রথমে একটি ছবি আপলোড করুন।');
 return;
 }
 
-const quality=document.getElementById(isText?'textQuality':'imageQuality').value;
-const result=document.getElementById(isText?'textResult':'imageResult');
+const duration=document.getElementById('videoDuration').value;
+const quality=document.getElementById('imageQuality').value;
+
+const result=document.getElementById('imageResult');
 
 result.style.display='block';
+
 result.innerHTML=
 '<h3>✅ Demo Generation Successful!</h3>'+
 '<p>আপনার Prompt: '+escapeHTML(prompt)+'</p>'+
-'<p>Quality: '+quality+'</p>'+
+'<p>ভিডিওর সময়: '+duration+' সেকেন্ড</p>'+
+'<p>Quality: '+escapeHTML(quality)+'</p>'+
 '<p>এটি একটি পরীক্ষামূলক ডেমো ফলাফল।</p>'+
 '<video controls playsinline>'+
 '<source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">'+
 'আপনার ব্রাউজার ভিডিও চালাতে পারছে না।</video>'+
-'<p class="notice">নোট: এটি নমুনা ভিডিও, AI দিয়ে তৈরি নয়।</p>';
+'<p class="notice">নোট: এটি নমুনা ভিডিও, AI দিয়ে তৈরি নয়। নির্বাচিত সময়টি ডেমোতে দেখানো হচ্ছে। আসল AI ভিডিও তৈরির জন্য Backend ও সমর্থিত AI API প্রয়োজন।</p>';
+
 }
 
 function escapeHTML(text){
 return text.replace(/[&<>"']/g,function(c){
-return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+return {
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c];
 });
 }
 </script>
