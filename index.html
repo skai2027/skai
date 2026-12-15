@@ -3,286 +3,199 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SK AI 2027 - AI Studio</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK AI 2027</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
+*{box-sizing:border-box}
 body{
-font-family:Arial,sans-serif;
-background:#080d1c;
-color:white;
-min-height:100vh;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#080d20,#17113b);
+ color:white;
 }
-
 header{
-padding:20px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-background:#111a30;
-border-bottom:1px solid #273653;
+ padding:22px 15px;
+ text-align:center;
+ background:#10152d;
+ border-bottom:1px solid #34345d;
 }
-
-.logo{
-font-size:25px;
-font-weight:bold;
-background:linear-gradient(90deg,#24c6ff,#a855f7);
--webkit-background-clip:text;
-color:transparent;
-}
-
-header span{font-size:18px}
-
-.hero{
-text-align:center;
-padding:65px 20px;
-}
-
-.hero h1{
-font-size:38px;
-margin-bottom:25px;
-}
-
-.hero h1 span{color:#38bdf8}
-
-.hero p{
-color:#aab5cc;
-font-size:17px;
-line-height:1.8;
-}
-
+header h1{margin:0;color:#a78bfa;font-size:28px}
+header p{color:#bbb;margin:8px 0 0}
 .container{
-max-width:850px;
-margin:auto;
-padding:20px;
+ max-width:650px;
+ margin:30px auto;
+ padding:15px;
 }
-
 .card{
-background:#151e37;
-border:1px solid #293957;
-border-radius:22px;
-padding:25px;
-margin-bottom:25px;
+ background:#151a35;
+ border:1px solid #34345d;
+ border-radius:16px;
+ padding:22px;
+ box-shadow:0 8px 25px #0005;
 }
-
-.card h2{
-font-size:25px;
-margin-bottom:20px;
-}
-
+h2{color:#c4b5fd;margin-top:0}
 label{
-display:block;
-margin:18px 0 10px;
-font-size:17px;
+ display:block;
+ margin:18px 0 8px;
+ font-weight:bold;
 }
-
-textarea{
-width:100%;
-height:130px;
-background:#080d1c;
-border:1px solid #344563;
-border-radius:12px;
-padding:15px;
-color:white;
-font-size:16px;
-resize:vertical;
+input,textarea,select{
+ width:100%;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #48456e;
+ background:#0c1128;
+ color:white;
+ font-size:15px;
 }
-
-input[type=file],select{
-width:100%;
-padding:15px;
-background:#080d1c;
-color:white;
-border:1px solid #344563;
-border-radius:12px;
-font-size:16px;
-}
-
-button{
-width:100%;
-padding:17px;
-border:0;
-border-radius:12px;
-background:linear-gradient(90deg,#168cff,#8845ff);
-color:white;
-font-size:18px;
-font-weight:bold;
-margin-top:20px;
-cursor:pointer;
-}
-
+textarea{height:105px;resize:vertical}
 .preview{
-width:100%;
-max-height:300px;
-object-fit:contain;
-margin-top:15px;
-border-radius:12px;
-display:none;
+ width:100%;
+ max-height:300px;
+ object-fit:contain;
+ margin-top:12px;
+ border-radius:10px;
+ display:none;
+ background:#090d1d;
 }
-
-.result{
-display:none;
-margin-top:25px;
-padding:20px;
-background:#202b49;
-border-radius:15px;
-line-height:1.8;
+button{
+ width:100%;
+ padding:15px;
+ margin-top:22px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(90deg,#7c3aed,#4f46e5);
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
 }
-
-.result video{
-width:100%;
-border-radius:12px;
-margin-top:15px;
+button:disabled{opacity:.6}
+#result{
+ margin-top:22px;
+ padding:14px;
+ border-radius:10px;
+ background:#0c1128;
+ display:none;
 }
-
+video{width:100%;margin-top:12px;border-radius:10px}
 .notice{
-color:#ffd166;
-font-size:14px;
-margin-top:15px;
+ color:#fcd34d;
+ font-size:13px;
+ line-height:1.6;
+ margin-top:15px;
 }
-
 footer{
-text-align:center;
-padding:35px 15px;
-color:#9ba8c1;
-border-top:1px solid #273653;
-line-height:2;
-}
-
-@media(max-width:480px){
-.hero h1{font-size:30px}
-.card{padding:20px}
+ text-align:center;
+ padding:25px;
+ color:#aaa;
 }
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="logo">SK AI 2027</div>
-<span>AI STUDIO</span>
+<h1>SK AI 2027</h1>
+<p>AI Image to Video Studio</p>
 </header>
 
-<section class="hero">
-<h1>Welcome to <span>SK AI 2027</span></h1>
-<p>Your AI Image to Video Studio</p>
-<p>আপনার ছবি থেকে ভিডিও তৈরির অভিজ্ঞতা।</p>
-</section>
-
-<main class="container">
-
+<div class="container">
 <div class="card">
 
-<h2>🖼️ Image to Video</h2>
+<h2>Image to Video</h2>
+<p>Upload your image and write a prompt to create a video.</p>
 
 <label>ছবি আপলোড করুন</label>
 <input type="file" id="imageInput" accept="image/*">
+<img id="preview" class="preview" alt="Uploaded image preview">
 
-<img id="imagePreview" class="preview" alt="ছবির প্রিভিউ">
-
-<label>আপনার Prompt লিখুন</label>
-<textarea id="imagePrompt"
-placeholder="Describe the animation you want..."></textarea>
+<label>ভিডিওর Prompt লিখুন</label>
+<textarea id="prompt" placeholder="Describe how you want your image to move..."></textarea>
 
 <label>ভিডিওর সময় নির্বাচন করুন</label>
-<select id="videoDuration">
+<select id="duration">
 <option value="4">৪ সেকেন্ড</option>
 <option value="6">৬ সেকেন্ড</option>
 <option value="8">৮ সেকেন্ড</option>
 <option value="10">১০ সেকেন্ড</option>
 </select>
 
-<label>Generation Quality</label>
-<select id="imageQuality">
+<label>ভিডিওর Quality নির্বাচন করুন</label>
+<select id="quality">
 <option value="Standard">Standard</option>
 <option value="HD">HD</option>
 <option value="Full HD">Full HD</option>
 </select>
 
-<button onclick="generateDemo()">Generate with AI</button>
+<button id="generateBtn" onclick="generateVideo()">
+Generate Video
+</button>
 
-<div class="result" id="imageResult"></div>
-
+<div id="result">
+<h3>ডেমো ভিডিও তৈরি হয়েছে</h3>
+<p id="videoInfo"></p>
+<video id="outputVideo" controls playsinline></video>
+<p class="notice">এটি একটি নমুনা ভিডিও। এটি আপনার আপলোড করা ছবি বা Prompt দিয়ে AI তৈরি করেনি।</p>
 </div>
 
-</main>
+<p class="notice">
+বর্তমানে এটি Demo Mode। আসল AI ভিডিও তৈরির জন্য নিরাপদ Backend ও AI API যুক্ত করতে হবে।
+</p>
 
-<footer>
-<strong>SK AI 2027</strong><br>
-Powered by Artificial Intelligence<br>
-© 2027 SK AI. All Rights Reserved.
-</footer>
+</div>
+</div>
+
+<footer>© 2027 SK AI Studio</footer>
 
 <script>
-const imageInput=document.getElementById('imageInput');
-const imagePreview=document.getElementById('imagePreview');
+const imageInput=document.getElementById("imageInput");
+const preview=document.getElementById("preview");
 
-imageInput.addEventListener('change',function(){
+imageInput.addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
 
-const file=this.files[0];
+ if(!file.type.startsWith("image/")){
+  alert("দয়া করে একটি ছবি নির্বাচন করুন।");
+  this.value="";
+  return;
+ }
 
-if(file){
-
-if(!file.type.startsWith('image/')){
-alert('সঠিক ছবি নির্বাচন করুন।');
-this.value='';
-imagePreview.style.display='none';
-return;
-}
-
-imagePreview.src=URL.createObjectURL(file);
-imagePreview.style.display='block';
-
-}
-
+ preview.src=URL.createObjectURL(file);
+ preview.style.display="block";
 });
 
-function generateDemo(){
+function generateVideo(){
+ const file=imageInput.files[0];
+ const prompt=document.getElementById("prompt").value.trim();
+ const duration=document.getElementById("duration").value;
+ const quality=document.getElementById("quality").value;
+ const btn=document.getElementById("generateBtn");
 
-const prompt=document.getElementById('imagePrompt').value.trim();
+ if(!file){
+  alert("প্রথমে একটি ছবি আপলোড করুন।");
+  return;
+ }
+ if(!prompt){
+  alert("ভিডিওর Prompt লিখুন।");
+  return;
+ }
 
-if(!prompt){
-alert('প্রথমে আপনার Prompt লিখুন।');
-return;
-}
+ btn.disabled=true;
+ btn.textContent="Preparing Demo...";
 
-if(!imageInput.files.length){
-alert('প্রথমে একটি ছবি আপলোড করুন।');
-return;
-}
+ setTimeout(function(){
+  document.getElementById("result").style.display="block";
+  document.getElementById("videoInfo").textContent=
+   "নির্বাচিত সময়: "+duration+" সেকেন্ড | Quality: "+quality;
 
-const duration=document.getElementById('videoDuration').value;
-const quality=document.getElementById('imageQuality').value;
+  const video=document.getElementById("outputVideo");
+  video.src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+  video.load();
 
-const result=document.getElementById('imageResult');
-
-result.style.display='block';
-
-result.innerHTML=
-'<h3>✅ Demo Generation Successful!</h3>'+
-'<p>আপনার Prompt: '+escapeHTML(prompt)+'</p>'+
-'<p>ভিডিওর সময়: '+duration+' সেকেন্ড</p>'+
-'<p>Quality: '+escapeHTML(quality)+'</p>'+
-'<p>এটি একটি পরীক্ষামূলক ডেমো ফলাফল।</p>'+
-'<video controls playsinline>'+
-'<source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">'+
-'আপনার ব্রাউজার ভিডিও চালাতে পারছে না।</video>'+
-'<p class="notice">নোট: এটি নমুনা ভিডিও, AI দিয়ে তৈরি নয়। নির্বাচিত সময়টি ডেমোতে দেখানো হচ্ছে। আসল AI ভিডিও তৈরির জন্য Backend ও সমর্থিত AI API প্রয়োজন।</p>';
-
-}
-
-function escapeHTML(text){
-return text.replace(/[&<>"']/g,function(c){
-return {
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c];
-});
+  btn.disabled=false;
+  btn.textContent="Generate Video";
+ },1200);
 }
 </script>
 
